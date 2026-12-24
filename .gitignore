@@ -1,0 +1,9 @@
+/target/
+.DS_Store
+__pycache__/
+*.sock
+*.qcow2
+*.log
+*.pem
+.env
+.ruff_cache/

@@ -1,0 +1,24 @@
+(version 1)
+(deny default)
+(import "dyld-support.sb")
+
+(allow process-exec (literal (param "QEMU")))
+(allow process-info-pidinfo (target self))
+(allow sysctl-read)
+(allow file-read* file-map-executable
+    (literal (param "QEMU"))
+    (subpath "/usr/lib") (subpath "/System/Library"))
+; MEASURED_LIBRARIES
+
+(allow file-read* (literal "/dev/urandom" "/dev/random" "/dev/null")
+    (literal (param "KERNEL")) (literal (param "INITRD")))
+(allow file-write-data (literal "/dev/null"))
+(allow file-read* file-write-create file-write-unlink
+    (literal (param "QMP")) (literal (param "RPC")))
+(allow network-inbound
+    (local unix-socket (path-literal (param "QMP")))
+    (local unix-socket (path-literal (param "RPC"))))
+(when (param "STATE")
+    (allow file-read* file-write-data (literal (param "STATE"))))
+(when (param "LAYER")
+    (allow file-read* (literal (param "LAYER"))))

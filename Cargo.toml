@@ -1,0 +1,24 @@
+[package]
+name = "guarded-hvf"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+publish = false
+repository = "https://github.com/aeilot/GuardedHVF"
+description = "Fail-closed offline QEMU/HVF microVM backend for Apple Silicon"
+
+[dependencies]
+anyhow = "1"
+hex = "0.4"
+libc = "0.2"
+object = { version = "0.40", default-features = false, features = ["macho", "read_core", "std", "unaligned"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+tempfile = "3"
+
+[profile.release]
+strip = true
+lto = "thin"
+panic = "abort"
